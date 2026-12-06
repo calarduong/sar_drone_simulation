@@ -75,7 +75,7 @@ default_settings = dict(
 )
 
 
-# ---------------------------------------------------------------- map shape
+# map shape
 
 def grid_shape(S):
     # get the number of cells along x and along y
@@ -95,7 +95,7 @@ def cell_index(x, y, grid_x):
     return y * grid_x + x
 
 
-# ---------------------------------------------------------------- power and energy
+# power and energy
 
 def flight_power(S, v):
     # get the power to hover plus the drag power at speed v, plus the onboard computer
@@ -112,7 +112,7 @@ def energy_per_cell(S):
     return flight_power(S, S["speed"]) * seconds_per_cell_row / swath
 
 
-# ---------------------------------------------------------------- prior belief map
+# prior belief map
 
 def make_prior(S, rng):
     # build the house-density prior: 6 random house clusters, scaled between b_low and b_high
@@ -130,7 +130,7 @@ def make_prior(S, rng):
     return prior, centers
 
 
-# ---------------------------------------------------------------- camera and belief
+# camera and belief update
 
 def cells_seen(S, pos):
     # list the cells inside the camera footprint (fov cells on each side of the drone)
@@ -154,7 +154,7 @@ def resolved(S, b):
     return (b >= S["tau_up"]) | (b <= S["tau_low"])
 
 
-# ---------------------------------------------------------------- regions
+# voronoi regions
 
 def voronoi(centers, pos, batt, alive):
     # give each cell to the drone with the lowest distance divided by battery (Eq. 9)
@@ -183,7 +183,7 @@ def grow(mask, grid_x, grid_y, steps):
     return m.ravel()
 
 
-# ---------------------------------------------------------------- our trajectory
+# our trajectory method
 
 def planner_scores(S, pos, todo, belief, centers):
     # score each unresolved cell: chance of a person, divided by the distance to fly (Eq. 16)
@@ -199,7 +199,7 @@ def step_toward(S, pos, target, size):
     return np.clip(pos + move, 0, size - 1e-6), move
 
 
-# ---------------------------------------------------------------- lawnmower baseline
+# lawnmowner trajectory baseline
 
 def lawn_strips(S):
     # split the map into N equal vertical strips, one per drone
