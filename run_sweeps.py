@@ -1,14 +1,3 @@
-"""Sweeps asked for by Prof. Tripathi (Dec 2026): vary the number of drones, the size of the
-search area, the shape of the search area, and the density of people to rescue.
-
-Each point runs four trajectory + communication combinations (lawnmower or ours, periodic or
-ours) on the same 10 maps, and saves every mission to results_sweeps.jsonl.
-
-Run:
-    python3 run_sweeps.py               # run every sweep (resumes if stopped), then plot
-    python3 run_sweeps.py swarm_size    # run one sweep, then plot
-    python3 run_sweeps.py plot          # plot only, from results_sweeps.jsonl
-"""
 import json
 import os
 import sys
@@ -28,11 +17,10 @@ combos = [("lawnmower", "periodic"), ("lawnmower", "distributed"),
           ("ours", "periodic"), ("ours", "distributed")]
 
 
-# ---------------------------------------------------------------- sweep points
+# varying points
 
 def swarm_size_points():
-    # vary the number of drones on the 400 m x 400 m map; Cover at 100 s so large swarms
-    # are still below 100%
+    # vary the number of drones on the 400 m x 400 m map; Cover at 100 s so large swarms are still under 100%
     return [dict(label=str(n), x=n, settings=dict(n_drones=n, T_cover=100))
             for n in (2, 4, 6, 8, 10, 12)]
 
@@ -72,7 +60,7 @@ sweeps = {
 }
 
 
-# ---------------------------------------------------------------- running
+# simulation running
 
 def job_key(sweep, label, planner, policy, seed):
     # build one unique name per run, used to skip runs already in the results file
