@@ -6,7 +6,7 @@ from radio import (default_phy, slot, sifs, difs, cw_min, cw_max, retry_limit, a
 
 
 class Frame:
-    # one radio frame: who sends it, to whom, how big, and its CSMA/CA state
+    # one radio frame stating who sends it, to whom, how big, and its CSMA/CA state
     _next_id = 0
 
     def __init__(self, src, kind, dests, unicast, bits, mcs, payload, t_ready, scheduled=False):
