@@ -8,9 +8,7 @@ from value import predict_first_look, message_value
 
 
 class Drone:
-    # one drone's brain. it only gets its own GPS and battery, its own camera frames
-    # (late by d_det), radio frames that arrived, and MAC ACK results. it never sees the World.
-
+    # each drone only gets its own GPS and battery, its own camera frames (late by d_det), radio frames that arrived, and MAC ACK results
     def __init__(self, i, S, prior, centers, launch_pos, launch_batt, gs_id):
         N, M = S["n_drones"], prior.size
         self.i, self.S, self.N, self.M, self.gs = i, S, N, M, gs_id
@@ -56,7 +54,7 @@ class Drone:
         self.log = []
 
     def camera(self, t_avail, seen, z):
-        # queue a camera frame; YOLO results are usable only from t_avail
+        # queue a camera frame
         self.inbox.append((t_avail, "frame", (np.array(seen), np.array(z, bool))))
 
     def radio_receive(self, frame, t_arr):
@@ -69,7 +67,7 @@ class Drone:
         return []
 
     def _mcs(self, d_est):
-        # pick the data rate from the estimated distance (or the fixed rate if set)
+        # pick the data rate from the estimated distance 
         if self.S["fixed_mcs"] is not None:
             return int(self.S["fixed_mcs"])
         return pick_mcs(d_est, self.phy)
