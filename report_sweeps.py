@@ -23,7 +23,7 @@ metrics = [("cover_T", "Cover(T) [%]", 100),
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
 
 
-# ---------------------------------------------------------------- numbers
+# numbers
 
 def mean_se(values):
     # get the mean and standard error, skipping missing values (NaN)
@@ -46,7 +46,7 @@ def group_runs(results, sweep):
     return points, groups
 
 
-# ---------------------------------------------------------------- figures
+# figures
 
 # file name of each metric's summary figure
 file_name = {"cover_T": "cover", "T_r": "rescue_time", "t_people90": "people_verified"}
